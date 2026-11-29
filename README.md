@@ -1,6 +1,6 @@
 # BeatTime
 
-BeatTime 0.9 is a standalone BSIPA mod for Beat Saber 1.46.0. It displays the local time as a `HH:mm:ss` digital clock above the main song-selection screen in:
+BeatTime 0.9.0 is a standalone BSIPA mod for Beat Saber 1.46.0. It displays the local time as a `HH:mm:ss` digital clock above the main song-selection screen in:
 
 - Solo
 - Party mode
