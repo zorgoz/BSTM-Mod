@@ -1,0 +1,27 @@
+using System;
+using System.Globalization;
+
+namespace BeatTime
+{
+    internal enum BeatTimeSelectionFlow
+    {
+        Other,
+        Solo,
+        Party,
+        Online,
+        Campaign
+    }
+
+    internal static class BeatTimeSelectionPolicy
+    {
+        internal static bool ShouldDisplay(BeatTimeSelectionFlow flow, bool flowActive, bool isSelectionRoot)
+        {
+            return flow != BeatTimeSelectionFlow.Other && flowActive && isSelectionRoot;
+        }
+
+        internal static string FormatClock(DateTime time)
+        {
+            return time.ToString("HH:mm:ss", CultureInfo.InvariantCulture);
+        }
+    }
+}
