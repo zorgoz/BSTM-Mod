@@ -1,11 +1,11 @@
 {
   "$schema": "https://raw.githubusercontent.com/bsmg/BSIPA-MetadataFileSchema/master/Schema.json",
   "author": "zorgoz",
-  "description": "Displays a digital clock above Solo, Party, online, and Campaign song-selection screens.",
+  "description": "Displays a digital clock on song selection, results, and paused gameplay.",
   "gameVersion": "1.46.0",
   "id": "BeatTime",
   "name": "BeatTime",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "dependsOn": {
     "BSIPA": "^4.3.7"
   },

@@ -9,25 +9,32 @@ namespace BeatTime
     internal sealed class BeatTimeClockUi
     {
         private const string ClockName = "BeatTime.Clock";
-        private readonly NavigationController _navigation;
+        private readonly Transform _parent;
+        private readonly TMP_Text _template;
         private GameObject _clockObject;
 
         internal BeatTimeClockUi(NavigationController navigation)
         {
-            _navigation = navigation;
+            _parent = navigation.transform;
+            _template = FindTextTemplate(navigation);
+        }
+
+        internal BeatTimeClockUi(Transform parent, TMP_Text template)
+        {
+            _parent = parent;
+            _template = template;
         }
 
         internal void Attach()
         {
-            var existing = _navigation.transform.Find(ClockName);
+            var existing = _parent.Find(ClockName);
             if (existing != null)
                 UnityEngine.Object.Destroy(existing.gameObject);
 
-            var template = FindTextTemplate();
-            if (template == null)
-                throw new InvalidOperationException("The song-selection screen has no TextMeshPro template.");
+            if (_template == null)
+                throw new InvalidOperationException("The target screen has no TextMeshPro template.");
 
-            _clockObject = UnityEngine.Object.Instantiate(template.gameObject, _navigation.transform, false);
+            _clockObject = UnityEngine.Object.Instantiate(_template.gameObject, _parent, false);
             _clockObject.name = ClockName;
             DisableLocalization(_clockObject, "BGLib.Polyglot.LocalizedTextMeshProUGUI");
             DisableLocalization(_clockObject, "BGLib.Polyglot.LocalizedTextMeshPro");
@@ -73,9 +80,9 @@ namespace BeatTime
             _clockObject = null;
         }
 
-        private TMP_Text FindTextTemplate()
+        private static TMP_Text FindTextTemplate(NavigationController navigation)
         {
-            var missionNavigation = _navigation as MissionSelectionNavigationController;
+            var missionNavigation = navigation as MissionSelectionNavigationController;
             if (missionNavigation != null)
             {
                 var missionDetail = Read<MissionLevelDetailViewController>(
@@ -89,7 +96,7 @@ namespace BeatTime
             }
 
             var collection = Read<LevelCollectionNavigationController>(
-                _navigation, typeof(LevelSelectionNavigationController),
+                navigation, typeof(LevelSelectionNavigationController),
                 "_levelCollectionNavigationController");
             var detailController = Read<StandardLevelDetailViewController>(
                 collection, typeof(LevelCollectionNavigationController),
@@ -101,7 +108,7 @@ namespace BeatTime
             if (nativeText != null)
                 return nativeText;
 
-            foreach (var text in _navigation.GetComponentsInChildren<TMP_Text>(true))
+            foreach (var text in navigation.GetComponentsInChildren<TMP_Text>(true))
             {
                 if (text != null)
                     return text;

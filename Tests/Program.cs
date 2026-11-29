@@ -13,6 +13,10 @@ internal static class Program
             BeatTimeSelectionPolicy.ShouldDisplay(BeatTimeSelectionFlow.Online, true, true));
         Check("campaign root displays the clock",
             BeatTimeSelectionPolicy.ShouldDisplay(BeatTimeSelectionFlow.Campaign, true, true));
+        Check("completed-song results display the clock",
+            BeatTimeSelectionPolicy.ShouldDisplay(BeatTimeSelectionFlow.Results, true, true));
+        Check("paused gameplay displays the clock",
+            BeatTimeSelectionPolicy.ShouldDisplay(BeatTimeSelectionFlow.Paused, true, true));
         Check("campaign root does not display the clock",
             !BeatTimeSelectionPolicy.ShouldDisplay(BeatTimeSelectionFlow.Other, true, true));
         Check("subviews do not display the clock",
@@ -21,6 +25,10 @@ internal static class Program
             !BeatTimeSelectionPolicy.ShouldDisplay(BeatTimeSelectionFlow.Party, false, true));
         Check("campaign subviews do not display the clock",
             !BeatTimeSelectionPolicy.ShouldDisplay(BeatTimeSelectionFlow.Campaign, true, false));
+        Check("inactive results do not display the clock",
+            !BeatTimeSelectionPolicy.ShouldDisplay(BeatTimeSelectionFlow.Results, false, true));
+        Check("unpaused gameplay does not display the clock",
+            !BeatTimeSelectionPolicy.ShouldDisplay(BeatTimeSelectionFlow.Paused, false, true));
         Check("clock uses a 24-hour digital format",
             BeatTimeSelectionPolicy.FormatClock(new DateTime(2026, 1, 2, 5, 4, 3)) == "05:04:03");
         Check("clock includes seconds",

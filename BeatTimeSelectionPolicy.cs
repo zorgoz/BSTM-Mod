@@ -9,7 +9,9 @@ namespace BeatTime
         Solo,
         Party,
         Online,
-        Campaign
+        Campaign,
+        Results,
+        Paused
     }
 
     internal static class BeatTimeSelectionPolicy

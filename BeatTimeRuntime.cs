@@ -1,6 +1,7 @@
 using System;
 using HarmonyLib;
 using HMUI;
+using UnityEngine;
 
 namespace BeatTime
 {
@@ -9,6 +10,10 @@ namespace BeatTime
         private static FlowCoordinator _flow;
         private static NavigationController _navigation;
         private static BeatTimeClockUi _clock;
+        private static ViewController _resultsView;
+        private static BeatTimeClockUi _resultsClock;
+        private static PauseMenuManager _pauseMenu;
+        private static BeatTimeClockUi _pauseClock;
 
         internal static void RunSafely(string operation, Action action)
         {
@@ -101,6 +106,61 @@ namespace BeatTime
                 BeatTimeSelectionFlow.Campaign, true, newViewController == _navigation));
         }
 
+        internal static void ResultsActivated(ViewController view, Type declaringType, string buttonField)
+        {
+            if (view == null || !BeatTimeSelectionPolicy.ShouldDisplay(
+                    BeatTimeSelectionFlow.Results, true, true))
+                return;
+            DisposeResults();
+            var button = Read<UnityEngine.UI.Button>(view, declaringType, buttonField);
+            var template = button?.GetComponentInChildren<TMPro.TMP_Text>(true);
+            if (template == null)
+                throw new InvalidOperationException(declaringType.Name + "'s native action button has no TextMeshPro label.");
+
+            _resultsView = view;
+            _resultsClock = new BeatTimeClockUi(view.transform, template);
+            _resultsClock.Attach();
+            _resultsClock.SetVisible(true);
+        }
+
+        internal static void ResultsDeactivated(ViewController view)
+        {
+            if (view == _resultsView)
+                DisposeResults();
+        }
+
+        internal static void PauseMenuShown(PauseMenuManager pauseMenu)
+        {
+            if (pauseMenu == null || !BeatTimeSelectionPolicy.ShouldDisplay(
+                    BeatTimeSelectionFlow.Paused, true, true))
+                return;
+            if (_pauseMenu == pauseMenu && _pauseClock != null)
+            {
+                _pauseClock.SetVisible(true);
+                return;
+            }
+
+            DisposePause();
+            var parent = Read<Transform>(pauseMenu, typeof(PauseMenuManager),
+                "_pauseContainerTransform");
+            var button = Read<UnityEngine.UI.Button>(pauseMenu, typeof(PauseMenuManager),
+                "_continueButton");
+            var template = button?.GetComponentInChildren<TMPro.TMP_Text>(true);
+            if (parent == null || template == null)
+                throw new InvalidOperationException("The pause menu's native clock anchor or text template is unavailable.");
+
+            _pauseMenu = pauseMenu;
+            _pauseClock = new BeatTimeClockUi(parent, template);
+            _pauseClock.Attach();
+            _pauseClock.SetVisible(true);
+        }
+
+        internal static void PauseMenuHidden(PauseMenuManager pauseMenu)
+        {
+            if (pauseMenu == _pauseMenu)
+                DisposePause();
+        }
+
         internal static void Shutdown()
         {
             var clock = _clock;
@@ -108,6 +168,8 @@ namespace BeatTime
             clock?.Dispose();
             _navigation = null;
             _flow = null;
+            DisposeResults();
+            DisposePause();
         }
 
         private static BeatTimeSelectionFlow Classify(LevelSelectionFlowCoordinator flow)
@@ -135,6 +197,22 @@ namespace BeatTime
             if (field == null)
                 throw new MissingFieldException(declaringType.FullName, fieldName);
             return field.GetValue(instance) as T;
+        }
+
+        private static void DisposeResults()
+        {
+            var clock = _resultsClock;
+            _resultsClock = null;
+            clock?.Dispose();
+            _resultsView = null;
+        }
+
+        private static void DisposePause()
+        {
+            var clock = _pauseClock;
+            _pauseClock = null;
+            clock?.Dispose();
+            _pauseMenu = null;
         }
     }
 }

@@ -102,4 +102,86 @@ namespace BeatTime
                 () => BeatTimeRuntime.SelectionNavigationDeactivated(__instance));
         }
     }
+
+    [HarmonyPatch(typeof(ResultsViewController), "DidActivate")]
+    internal static class ResultsActivatedPatch
+    {
+        private static void Postfix(ResultsViewController __instance)
+        {
+            BeatTimeRuntime.RunSafely("attach the results clock",
+                () => BeatTimeRuntime.ResultsActivated(
+                    __instance, typeof(ResultsViewController), "_continueButton"));
+        }
+    }
+
+    [HarmonyPatch(typeof(ResultsViewController), "DidDeactivate")]
+    internal static class ResultsDeactivatedPatch
+    {
+        private static void Postfix(ResultsViewController __instance)
+        {
+            BeatTimeRuntime.ResultsDeactivated(__instance);
+        }
+    }
+
+    [HarmonyPatch(typeof(MissionResultsViewController), "DidActivate")]
+    internal static class MissionResultsActivatedPatch
+    {
+        private static void Postfix(MissionResultsViewController __instance)
+        {
+            BeatTimeRuntime.RunSafely("attach the Campaign results clock",
+                () => BeatTimeRuntime.ResultsActivated(
+                    __instance, typeof(MissionResultsViewController), "_continueButton"));
+        }
+    }
+
+    [HarmonyPatch(typeof(MissionResultsViewController), "DidDeactivate")]
+    internal static class MissionResultsDeactivatedPatch
+    {
+        private static void Postfix(MissionResultsViewController __instance)
+        {
+            BeatTimeRuntime.ResultsDeactivated(__instance);
+        }
+    }
+
+    [HarmonyPatch(typeof(MultiplayerResultsViewController), "DidActivate")]
+    internal static class MultiplayerResultsActivatedPatch
+    {
+        private static void Postfix(MultiplayerResultsViewController __instance)
+        {
+            BeatTimeRuntime.RunSafely("attach the online results clock",
+                () => BeatTimeRuntime.ResultsActivated(
+                    __instance, typeof(MultiplayerResultsViewController), "_backToMenuButton"));
+        }
+    }
+
+    [HarmonyPatch(typeof(MultiplayerResultsViewController), "DidDeactivate")]
+    internal static class MultiplayerResultsDeactivatedPatch
+    {
+        private static void Postfix(MultiplayerResultsViewController __instance)
+        {
+            BeatTimeRuntime.ResultsDeactivated(__instance);
+        }
+    }
+
+    [HarmonyPatch(typeof(PauseMenuManager), nameof(PauseMenuManager.ShowMenu))]
+    internal static class PauseMenuShownPatch
+    {
+        private static void Postfix(PauseMenuManager __instance)
+        {
+            BeatTimeRuntime.RunSafely("attach the pause clock",
+                () => BeatTimeRuntime.PauseMenuShown(__instance));
+        }
+    }
+
+    [HarmonyPatch(typeof(PauseMenuManager), nameof(PauseMenuManager.StartResumeAnimation))]
+    [HarmonyPatch(typeof(PauseMenuManager), "MenuButtonPressed")]
+    [HarmonyPatch(typeof(PauseMenuManager), "RestartButtonPressed")]
+    [HarmonyPatch(typeof(PauseMenuManager), "OnDestroy")]
+    internal static class PauseMenuHiddenPatch
+    {
+        private static void Prefix(PauseMenuManager __instance)
+        {
+            BeatTimeRuntime.PauseMenuHidden(__instance);
+        }
+    }
 }

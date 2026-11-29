@@ -1,13 +1,13 @@
 # BeatTime
 
-BeatTime 0.9.0 is a standalone BSIPA mod for Beat Saber 1.46.0. It displays the local time as a `HH:mm:ss` digital clock above the main song-selection screen in:
+BeatTime 0.9.1 is a standalone BSIPA mod for Beat Saber 1.46.0. It displays the local time as a `HH:mm:ss` digital clock above the main song-selection screen in:
 
 - Solo
 - Party mode
 - Online multiplayer
 - Campaign
 
-The clock is hidden on search, practice, settings, mission details, results, gameplay, and all other views. It does not add settings or external mod dependencies.
+It also displays on completed-song results screens and while a map is paused. The clock is hidden during active gameplay and on search, practice, settings, mission details, and all other views. It does not add settings or external mod dependencies.
 
 ## Disclaimer and development
 
@@ -74,7 +74,9 @@ Launch Beat Saber and confirm:
 2. Party song selection shows the same clock.
 3. The online lobby's song-selection screen shows the clock.
 4. Campaign's mission-selection map shows the clock.
-5. Practice, filters/search, mission details, results, gameplay, and the main menu do not show it.
-6. Re-entering each selection flow restores the clock at the correct position.
+5. Cleared and failed results show it, including Campaign and online results.
+6. Paused gameplay shows it, and resuming hides it.
+7. Practice, filters/search, mission details, active gameplay, and the main menu do not show it.
+8. Re-entering each selection flow or supported overlay restores the clock at the correct position.
 
 Compilation and regression checks cover the plugin, flow matrix, and time format, but VR placement and readability must be smoke-tested in the game client.
