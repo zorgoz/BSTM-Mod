@@ -15,6 +15,8 @@ This is an unofficial community mod, not affiliated with or endorsed by Beat Sab
 
 The mod is provided as-is, without warranty. Back up your game before installing or updating it.
 
+The source in this repository is licensed under the [MIT License](LICENSE).
+
 ## Game compatibility
 
 The visibility logic was checked against the managed assemblies in Beat Saber `1.46.0_34060`. The standard 1.46.0 selection roots are `SoloFreePlayFlowCoordinator`, `PartyFreePlayFlowCoordinator`, and `MultiplayerLevelSelectionFlowCoordinator`. Each exposes the main `LevelSelectionNavigationController` through `LevelSelectionFlowCoordinator`. Campaign uses `CampaignFlowCoordinator` with its `MissionSelectionNavigationController`. BeatTime observes each native flow's activation, deactivation, and top-view changes without assuming scene or menu names.
