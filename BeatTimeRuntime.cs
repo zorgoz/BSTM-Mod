@@ -14,6 +14,8 @@ namespace BeatTime
         private static BeatTimeClockUi _resultsClock;
         private static PauseMenuManager _pauseMenu;
         private static BeatTimeClockUi _pauseClock;
+        private static ViewController _onlineView;
+        private static BeatTimeClockUi _onlineClock;
 
         internal static void RunSafely(string operation, Action action)
         {
@@ -129,6 +131,36 @@ namespace BeatTime
                 DisposeResults();
         }
 
+        internal static void OnlineViewActivated(ViewController view,
+            BeatTimeSelectionFlow flow, Type declaringType, string buttonField,
+            bool matchTemplateFontSize)
+        {
+            if (view == null || !BeatTimeSelectionPolicy.ShouldDisplay(flow, true, true))
+                return;
+            if (view == _onlineView && _onlineClock != null)
+            {
+                _onlineClock.SetVisible(true);
+                return;
+            }
+
+            DisposeOnline();
+            var button = Read<UnityEngine.UI.Button>(view, declaringType, buttonField);
+            var template = button?.GetComponentInChildren<TMPro.TMP_Text>(true);
+            if (template == null)
+                throw new InvalidOperationException(declaringType.Name + "'s native action button has no TextMeshPro label.");
+
+            _onlineView = view;
+            _onlineClock = new BeatTimeClockUi(view.transform, template, matchTemplateFontSize);
+            _onlineClock.Attach();
+            _onlineClock.SetVisible(true);
+        }
+
+        internal static void OnlineViewDeactivated(ViewController view)
+        {
+            if (view == _onlineView)
+                DisposeOnline();
+        }
+
         internal static void PauseMenuShown(PauseMenuManager pauseMenu)
         {
             if (pauseMenu == null || !BeatTimeSelectionPolicy.ShouldDisplay(
@@ -170,6 +202,7 @@ namespace BeatTime
             _flow = null;
             DisposeResults();
             DisposePause();
+            DisposeOnline();
         }
 
         private static BeatTimeSelectionFlow Classify(LevelSelectionFlowCoordinator flow)
@@ -179,7 +212,7 @@ namespace BeatTime
             if (flow is PartyFreePlayFlowCoordinator)
                 return BeatTimeSelectionFlow.Party;
             if (flow is MultiplayerLevelSelectionFlowCoordinator)
-                return BeatTimeSelectionFlow.Online;
+                return BeatTimeSelectionFlow.OnlineLevelSelection;
             return BeatTimeSelectionFlow.Other;
         }
 
@@ -213,6 +246,14 @@ namespace BeatTime
             _pauseClock = null;
             clock?.Dispose();
             _pauseMenu = null;
+        }
+
+        private static void DisposeOnline()
+        {
+            var clock = _onlineClock;
+            _onlineClock = null;
+            clock?.Dispose();
+            _onlineView = null;
         }
     }
 }

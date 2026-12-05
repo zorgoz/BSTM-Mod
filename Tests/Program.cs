@@ -9,8 +9,10 @@ internal static class Program
             BeatTimeSelectionPolicy.ShouldDisplay(BeatTimeSelectionFlow.Solo, true, true));
         Check("Party root displays the clock",
             BeatTimeSelectionPolicy.ShouldDisplay(BeatTimeSelectionFlow.Party, true, true));
-        Check("online root displays the clock",
-            BeatTimeSelectionPolicy.ShouldDisplay(BeatTimeSelectionFlow.Online, true, true));
+        Check("online level selection root displays the clock",
+            BeatTimeSelectionPolicy.ShouldDisplay(BeatTimeSelectionFlow.OnlineLevelSelection, true, true));
+        Check("online lobby displays the clock",
+            BeatTimeSelectionPolicy.ShouldDisplay(BeatTimeSelectionFlow.OnlineLobby, true, true));
         Check("campaign root displays the clock",
             BeatTimeSelectionPolicy.ShouldDisplay(BeatTimeSelectionFlow.Campaign, true, true));
         Check("completed-song results display the clock",

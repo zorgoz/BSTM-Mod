@@ -11,18 +11,21 @@ namespace BeatTime
         private const string ClockName = "BeatTime.Clock";
         private readonly Transform _parent;
         private readonly TMP_Text _template;
+        private readonly bool _matchTemplateFontSize;
         private GameObject _clockObject;
 
         internal BeatTimeClockUi(NavigationController navigation)
         {
             _parent = navigation.transform;
             _template = FindTextTemplate(navigation);
+            _matchTemplateFontSize = false;
         }
 
-        internal BeatTimeClockUi(Transform parent, TMP_Text template)
+        internal BeatTimeClockUi(Transform parent, TMP_Text template, bool matchTemplateFontSize = false)
         {
             _parent = parent;
             _template = template;
+            _matchTemplateFontSize = matchTemplateFontSize;
         }
 
         internal void Attach()
@@ -55,7 +58,8 @@ namespace BeatTime
             text.alignment = TextAlignmentOptions.Center;
             text.textWrappingMode = TextWrappingModes.NoWrap;
             text.raycastTarget = false;
-            text.fontSize = 18f;
+            if (!_matchTemplateFontSize)
+                text.fontSize = 18f;
             text.richText = false;
             var color = text.color;
             color.a = 0.65f;

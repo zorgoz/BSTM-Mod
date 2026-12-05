@@ -8,7 +8,8 @@ namespace BeatTime
         Other,
         Solo,
         Party,
-        Online,
+        OnlineLevelSelection,
+        OnlineLobby,
         Campaign,
         Results,
         Paused

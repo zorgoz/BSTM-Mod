@@ -53,6 +53,41 @@ namespace BeatTime
         }
     }
 
+    [HarmonyPatch(typeof(JoiningLobbyViewController), "DidActivate")]
+    internal static class JoiningLobbyActivatedPatch
+    {
+        private static void Postfix(JoiningLobbyViewController __instance)
+        {
+            BeatTimeRuntime.RunSafely("attach the online waiting-room clock",
+                () => BeatTimeRuntime.OnlineViewActivated(
+                    __instance, BeatTimeSelectionFlow.OnlineLobby,
+                    typeof(JoiningLobbyViewController),
+                    "_cancelJoiningButton", true));
+        }
+    }
+
+    [HarmonyPatch(typeof(LobbySetupViewController), "DidActivate")]
+    internal static class LobbySetupActivatedPatch
+    {
+        private static void Postfix(LobbySetupViewController __instance)
+        {
+            BeatTimeRuntime.RunSafely("attach the online lobby clock",
+                () => BeatTimeRuntime.OnlineViewActivated(
+                    __instance, BeatTimeSelectionFlow.OnlineLobby,
+                    typeof(LobbySetupViewController),
+                    "_startGameReadyButton", true));
+        }
+    }
+
+    [HarmonyPatch(typeof(ViewController), "DidDeactivate")]
+    internal static class OnlineViewDeactivatedPatch
+    {
+        private static void Postfix(ViewController __instance)
+        {
+            BeatTimeRuntime.OnlineViewDeactivated(__instance);
+        }
+    }
+
     [HarmonyPatch(typeof(CampaignFlowCoordinator), "DidActivate")]
     internal static class CampaignFlowActivatedPatch
     {
